@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         银河奶牛 · 攒钱计划
 // @namespace    mwi.savings
-// @version      0.9.8
+// @version      0.9.9
 // @author       im630
 // @license      MIT
 // @description  通过添加心愿装备/资源，自动评估购买心愿物品的攒钱进展。同时支持添加置换物品，能够更方便生活佬攒钱转战斗或者战斗佬攒钱更新装备。
@@ -423,6 +423,7 @@
     lastError: '',
     modal: null,
     priceEdit: null,
+    enhEdit: null,
     actionData: null,
     nameCache: Object.create(null),
     invIndex: null,
@@ -798,6 +799,32 @@
   function pct(x) {
     x = Math.max(0, Math.min(1, Number(x) || 0));
     return (x * 100).toFixed(1) + '%';
+  }
+
+  // 该物品可强化的最大等级（装备 20，普通物品 0）
+  function maxEnhOf(hrid) {
+    const item = rt.catalog ? rt.catalog[hrid] : null;
+    return item ? (Number(item.maxEnh) || 0) : 0;
+  }
+
+  /**
+   * 心愿表的「强化」单元格。
+   * 装备可点击修改（0 ~ maxEnh）；普通物品置灰显示 —，不可修改。
+   */
+  function enhCellHtml(row) {
+    const maxEnh = maxEnhOf(row.hrid);
+    if (maxEnh <= 0) {
+      // 普通物品：置灰不可改
+      return '<span class="mwi-enh-disabled" title="普通物品无法强化">—</span>';
+    }
+    const editing = rt.enhEdit && rt.enhEdit.id === row.id;
+    if (editing) {
+      return '<input class="mwi-input mwi-enh-input" type="number" min="0" max="' + maxEnh + '" step="1" ' +
+        'data-role="enh-input" data-id="' + esc(row.id) + '" ' +
+        'value="' + esc(rt.enhEdit.value) + '" placeholder="0-' + maxEnh + '" autofocus>';
+    }
+    return '<button class="mwi-enh-btn" data-act="edit-enh" data-id="' + esc(row.id) + '" title="' +
+      esc('当前 +' + (row.enh || 0) + '，点击修改（0-' + maxEnh + '）') + '">+' + (row.enh || 0) + '</button>';
   }
 
   function formatDate(ts) {
@@ -2234,6 +2261,7 @@
   function onCharacterSwitch() {
     hideOwnTab();
     rt.priceEdit = null;
+    rt.enhEdit = null;
     if (rt.tab && rt.tab.parentElement) rt.tab.parentElement.removeChild(rt.tab);
     rt.tab = null;
     rt.tablist = null;
@@ -2716,6 +2744,7 @@
       '<div class="mwi-table">' +
       '<div class="mwi-tr mwi-wish-tr mwi-th">' +
         '<span>#</span><span>物品</span><span class="num mwi-qty">数量</span>' +
+        '<span class="num mwi-enh-head">强化</span>' +
         '<span class="num">卖价</span><span class="num">买价</span><span class="num mwi-price-head">自定义</span><span class="num">小计</span><span></span>' +
       '</div>' +
       ev.rows.map(function (r, i) {
@@ -2734,6 +2763,7 @@
             '" title="' + esc(displayName(r.hrid, r.enh)) + ' · 点击生成吐槽">' +
             icon(r.hrid) + '</span>' +
           '<span class="num mwi-qty">' + r.qty + '</span>' +
+          '<span class="num mwi-enh">' + enhCellHtml(r) + '</span>' +
           '<span class="num">' + sell + '</span>' +
           '<span class="num">' + buy + '</span>' +
           '<span class="num mwi-price">' + priceCellHtml('wish', { id: r.id, customPrice: r.customPrice }, r.basisValue) + '</span>' +
@@ -3334,6 +3364,19 @@
       }, 0);
       return;
     }
+    if (act === 'edit-enh') {
+      const entry = state.wishes.find(function (x) { return x.id === el.dataset.id; });
+      if (!entry) return;
+      const maxEnh = maxEnhOf(entry.hrid);
+      if (maxEnh <= 0) return;
+      rt.enhEdit = { id: entry.id, value: String(entry.enh || 0) };
+      render();
+      setTimeout(function () {
+        const inp = rt.overlay && rt.overlay.querySelector('[data-role="enh-input"]');
+        if (inp) { inp.focus(); inp.select(); }
+      }, 0);
+      return;
+    }
     if (act === 'goto-market') {
       try {
         gotoMarket(el.dataset.hrid, Number(el.dataset.enh) || 0);
@@ -3464,6 +3507,7 @@
     }
     if (act === 'del-wish') {
       if (rt.priceEdit && rt.priceEdit.id === el.dataset.id) rt.priceEdit = null;
+      if (rt.enhEdit && rt.enhEdit.id === el.dataset.id) rt.enhEdit = null;
       state.wishes = state.wishes.filter(function (w) { return w.id !== el.dataset.id; });
       saveState(); render(); return;
     }
@@ -3570,6 +3614,36 @@
     setTimeout(render, 0);
   }
 
+  /**
+   * 提交心愿强化等级修改。
+   * 若改后的 (hrid, enh) 与另一条心愿重复，则合并数量，避免出现两条同物品同强化。
+   */
+  function commitEnhEdit() {
+    if (!rt.enhEdit) return;
+    const edit = rt.enhEdit;
+    rt.enhEdit = null;
+    const entry = state.wishes.find(function (x) { return x.id === edit.id; });
+    if (!entry) { render(); return; }
+    const maxEnh = maxEnhOf(entry.hrid);
+    if (maxEnh <= 0) { setTimeout(render, 0); return; }
+    const next = clampInt(edit.value, 0, maxEnh);
+    if (next === entry.enh) { setTimeout(render, 0); return; }
+
+    // 合并到已存在的同物品同强化条目
+    const dup = state.wishes.find(function (x) {
+      return x !== entry && x.hrid === entry.hrid && x.enh === next;
+    });
+    if (dup) {
+      dup.qty += entry.qty;
+      if (dup.customPrice == null && entry.customPrice != null) dup.customPrice = entry.customPrice;
+      state.wishes = state.wishes.filter(function (x) { return x !== entry; });
+    } else {
+      entry.enh = next;
+    }
+    saveState();
+    setTimeout(render, 0);
+  }
+
   function onChange(e) {
     const role = e.target.dataset ? e.target.dataset.role : '';
     if (role === 'daily') {
@@ -3606,6 +3680,9 @@
     } else if (role === 'price-input') {
       if (rt.priceEdit) rt.priceEdit.value = e.target.value;
       commitPriceEdit();
+    } else if (role === 'enh-input') {
+      if (rt.enhEdit) rt.enhEdit.value = e.target.value;
+      commitEnhEdit();
     }
   }
 
@@ -3631,6 +3708,19 @@
 
   function onKeyDown(e) {
     const role = e.target.dataset ? e.target.dataset.role : '';
+    if (role === 'enh-input') {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (rt.enhEdit) rt.enhEdit.value = e.target.value;
+        commitEnhEdit();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        rt.enhEdit = null;
+        render();
+      }
+      return;
+    }
     if (role !== 'price-input') return;
     e.stopPropagation();
     if (e.key === 'Enter') {
@@ -3646,6 +3736,11 @@
 
   function onFocusOut(e) {
     const role = e.target.dataset ? e.target.dataset.role : '';
+    if (role === 'enh-input' && rt.enhEdit) {
+      rt.enhEdit.value = e.target.value;
+      commitEnhEdit();
+      return;
+    }
     if (role !== 'price-input' || !rt.priceEdit) return;
     rt.priceEdit.value = e.target.value;
     commitPriceEdit();
@@ -4198,9 +4293,15 @@
       .mwi-price-input { width: 100%; max-width: 58px; height: 18px; margin: 0 auto; padding: 0 2px; font-size: 11px; -moz-appearance: textfield; appearance: textfield; box-sizing: border-box; }
       .mwi-price-input::-webkit-outer-spin-button,
       .mwi-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .mwi-enh-btn { display: block; width: 100%; max-width: 44px; height: 18px; margin: 0 auto; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #3d4e70; border-radius: 3px; background: #2b3852; color: #9fe6b0; font-family: inherit; font-size: 11px; cursor: pointer; box-sizing: border-box; }
+      .mwi-enh-btn:hover { background: #3d5178; color: #ffe08a; }
+      .mwi-enh-input { width: 100%; max-width: 44px; height: 18px; margin: 0 auto; padding: 0 2px; font-size: 11px; -moz-appearance: textfield; appearance: textfield; box-sizing: border-box; }
+      .mwi-enh-input::-webkit-outer-spin-button,
+      .mwi-enh-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .mwi-enh-disabled { display: block; text-align: center; color: #5a6480; font-size: 11px; cursor: default; user-select: none; }
       .mwi-table { width: 100%; overflow-x: auto; }
       .mwi-tr { display: grid; align-items: center; gap: 4px; padding: 4px 0; border-bottom: 1px solid #2a3247; min-width: 0; }
-      .mwi-wish-tr { grid-template-columns: 46px 32px minmax(46px, .65fr) minmax(60px, 1.15fr) minmax(60px, 1.15fr) minmax(52px, .85fr) minmax(60px, 1.1fr) 46px; }
+      .mwi-wish-tr { grid-template-columns: 46px 32px minmax(46px, .65fr) 52px minmax(60px, 1.15fr) minmax(60px, 1.15fr) minmax(52px, .85fr) minmax(60px, 1.1fr) 46px; }
       .mwi-swap-tr { grid-template-columns: 32px minmax(46px, .65fr) minmax(60px, 1.15fr) minmax(60px, 1.15fr) minmax(52px, .85fr) minmax(60px, 1.1fr) 46px; }
       .mwi-action-items .mwi-swap-tr { grid-template-columns: 32px 40px minmax(48px, 1fr) minmax(48px, 1fr) 52px minmax(56px, 1fr) 46px; }
       .mwi-th { color: #8f9ab3; font-size: 11px; padding: 2px 0; border-bottom: 1px solid #2f3850; }
