@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         银河奶牛 · 攒钱计划
 // @namespace    mwi.savings
-// @version      0.9.9
+// @version      0.9.10
 // @author       im630
 // @license      MIT
 // @description  通过添加心愿装备/资源，自动评估购买心愿物品的攒钱进展。同时支持添加置换物品，能够更方便生活佬攒钱转战斗或者战斗佬攒钱更新装备。
@@ -338,6 +338,7 @@
   const MONSTER_DROPS = {"/monsters/abyssal_imp":["/items/red_tea_leaf","/items/emp_tea_leaf","/items/abyssal_essence","/items/quick_aid","/items/firestorm","/items/fireball","/items/large_treasure_chest"],"/monsters/acrobat":["/items/large_treasure_chest"],"/monsters/alligator":["/items/reptile_hide","/items/blueberry","/items/blackberry","/items/apple","/items/orange","/items/gator_vest","/items/swamp_essence","/items/scratch","/items/small_treasure_chest"],"/monsters/anchor_shark":["/items/large_treasure_chest"],"/monsters/aquahorse":["/items/orange","/items/plum","/items/pearl","/items/aqua_essence","/items/aqua_arrow","/items/small_treasure_chest"],"/monsters/black_bear":["/items/beast_hide","/items/mooberry","/items/marsberry","/items/spaceberry","/items/black_tea_leaf","/items/red_tea_leaf","/items/emp_tea_leaf","/items/black_bear_fluff","/items/bear_essence","/items/frenzy","/items/medium_treasure_chest"],"/monsters/brine_marksman":["/items/large_treasure_chest"],"/monsters/butterjerry":["/items/large_treasure_chest"],"/monsters/captain_fishhook":["/items/large_treasure_chest"],"/monsters/centaur_archer":["/items/beast_hide","/items/black_tea_leaf","/items/burble_tea_leaf","/items/amber","/items/centaur_hoof","/items/jungle_essence","/items/elusiveness","/items/rain_of_arrows","/items/quick_shot","/items/medium_treasure_chest"],"/monsters/chronofrost_sorcerer":["/items/sorcerers_sole","/items/chrono_sphere","/items/frost_sphere","/items/sorcerer_essence","/items/heal","/items/elemental_affinity","/items/frost_surge","/items/ice_spear","/items/mystic_aura","/items/orange_key_fragment","/items/basic_magic_charm","/items/advanced_magic_charm","/items/large_treasure_chest"],"/monsters/crab":["/items/orange","/items/plum","/items/crab_pincer","/items/aqua_essence","/items/smack","/items/small_treasure_chest"],"/monsters/crystal_colossus":["/items/garnet","/items/jade","/items/amethyst","/items/colossus_core","/items/golem_essence","/items/toughness","/items/spike_shell","/items/puncture","/items/impale","/items/invincible","/items/stone_key_fragment","/items/basic_defense_charm","/items/basic_melee_charm","/items/advanced_defense_charm","/items/advanced_melee_charm","/items/large_treasure_chest"],"/monsters/demonic_overlord":["/items/demonic_core","/items/abyssal_essence","/items/toughness","/items/firestorm","/items/flame_blast","/items/fireball","/items/mystic_aura","/items/burning_key_fragment","/items/basic_intelligence_charm","/items/basic_magic_charm","/items/advanced_intelligence_charm","/items/advanced_magic_charm","/items/large_treasure_chest"],"/monsters/deranged_jester":["/items/large_treasure_chest"],"/monsters/dodocamel":["/items/large_treasure_chest"],"/monsters/dusk_revenant":["/items/moonstone","/items/revenant_anima","/items/twilight_essence","/items/vampirism","/items/steady_shot","/items/silencing_shot","/items/rain_of_arrows","/items/critical_aura","/items/dark_key_fragment","/items/basic_attack_charm","/items/basic_ranged_charm","/items/advanced_attack_charm","/items/advanced_ranged_charm","/items/large_treasure_chest"],"/monsters/elementalist":["/items/dragon_fruit","/items/silk_fabric","/items/radiant_fiber","/items/sorcerers_sole","/items/tome_of_the_elements","/items/sorcerer_essence","/items/elemental_affinity","/items/ice_spear","/items/flame_blast","/items/revive","/items/large_treasure_chest"],"/monsters/enchanted_bishop":["/items/large_treasure_chest"],"/monsters/enchanted_king":["/items/large_treasure_chest"],"/monsters/enchanted_knight":["/items/large_treasure_chest"],"/monsters/enchanted_pawn":["/items/large_treasure_chest"],"/monsters/enchanted_queen":["/items/large_treasure_chest"],"/monsters/enchanted_rook":["/items/large_treasure_chest"],"/monsters/eye":["/items/azure_cheese","/items/burble_cheese","/items/crimson_cheese","/items/strawberry","/items/mooberry","/items/marsberry","/items/plum","/items/peach","/items/dragon_fruit","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/red_tea_leaf","/items/eyessence","/items/precision","/items/medium_treasure_chest"],"/monsters/eyes":["/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/red_tea_leaf","/items/goggles","/items/eyessence","/items/precision","/items/medium_treasure_chest"],"/monsters/flame_sorcerer":["/items/peach","/items/bamboo_fabric","/items/flaming_cloth","/items/sorcerers_sole","/items/sorcerer_essence","/items/flame_blast","/items/fireball","/items/medium_treasure_chest"],"/monsters/fly":["/items/blue_key_fragment","/items/small_treasure_chest"],"/monsters/frog":["/items/egg","/items/green_tea_leaf","/items/black_tea_leaf","/items/swamp_essence","/items/smack","/items/small_treasure_chest"],"/monsters/giant_shoebill":["/items/swamp_essence","/items/shoebill_feather","/items/elusiveness","/items/sweep","/items/smack","/items/speed_aura","/items/green_key_fragment","/items/basic_stamina_charm","/items/advanced_stamina_charm","/items/medium_treasure_chest"],"/monsters/gobo_boomy":["/items/gobo_hide","/items/cotton_fabric","/items/linen_fabric","/items/green_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/gobo_boomstick","/items/gobo_essence","/items/fireball","/items/revive","/items/small_treasure_chest"],"/monsters/gobo_chieftain":["/items/gobo_hide","/items/gobo_rag","/items/gobo_defender","/items/gobo_essence","/items/berserk","/items/puncture","/items/impale","/items/poke","/items/fierce_aura","/items/purple_key_fragment","/items/basic_attack_charm","/items/advanced_attack_charm","/items/large_treasure_chest"],"/monsters/gobo_shooty":["/items/gobo_hide","/items/orange","/items/plum","/items/peach","/items/green_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/gobo_shooter","/items/gobo_essence","/items/flame_arrow","/items/small_treasure_chest"],"/monsters/gobo_slashy":["/items/gobo_hide","/items/blackberry","/items/strawberry","/items/mooberry","/items/black_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/gobo_slasher","/items/gobo_essence","/items/cleave","/items/small_treasure_chest"],"/monsters/gobo_smashy":["/items/gobo_hide","/items/orange","/items/plum","/items/peach","/items/green_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/gobo_smasher","/items/gobo_essence","/items/berserk","/items/small_treasure_chest"],"/monsters/gobo_stabby":["/items/gobo_hide","/items/burble_milk","/items/crimson_milk","/items/black_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/gobo_stabber","/items/gobo_essence","/items/impale","/items/small_treasure_chest"],"/monsters/granite_golem":["/items/red_tea_leaf","/items/emp_tea_leaf","/items/garnet","/items/jade","/items/amethyst","/items/living_granite","/items/golem_essence","/items/provoke","/items/stunning_blow","/items/sweep","/items/invincible","/items/large_treasure_chest"],"/monsters/griffin":["/items/large_treasure_chest"],"/monsters/grizzly_bear":["/items/beast_hide","/items/mooberry","/items/marsberry","/items/spaceberry","/items/burble_tea_leaf","/items/red_tea_leaf","/items/emp_tea_leaf","/items/grizzly_bear_fluff","/items/bear_essence","/items/frenzy","/items/medium_treasure_chest"],"/monsters/gummy_bear":["/items/sugar","/items/apple_gummy","/items/orange_gummy","/items/plum_gummy","/items/peach_gummy","/items/dragon_fruit_gummy","/items/bear_essence","/items/frenzy","/items/medium_treasure_chest"],"/monsters/ice_sorcerer":["/items/peach","/items/bamboo_fabric","/items/icy_cloth","/items/sorcerers_sole","/items/sorcerer_essence","/items/ice_spear","/items/water_strike","/items/medium_treasure_chest"],"/monsters/infernal_warlock":["/items/red_tea_leaf","/items/emp_tea_leaf","/items/infernal_ember","/items/abyssal_essence","/items/firestorm","/items/flame_blast","/items/mystic_aura","/items/large_treasure_chest"],"/monsters/jackalope":["/items/large_treasure_chest"],"/monsters/juggler":["/items/large_treasure_chest"],"/monsters/jungle_sprite":["/items/cotton","/items/flax","/items/tome_of_healing","/items/jungle_essence","/items/heal","/items/entangle","/items/rejuvenate","/items/small_treasure_chest"],"/monsters/luna_empress":["/items/amber","/items/luna_wing","/items/jungle_essence","/items/rejuvenate","/items/elusiveness","/items/natures_veil","/items/toxic_pollen","/items/guardian_aura","/items/green_key_fragment","/items/basic_intelligence_charm","/items/advanced_intelligence_charm","/items/large_treasure_chest"],"/monsters/magician":["/items/large_treasure_chest"],"/monsters/magnetic_golem":["/items/red_tea_leaf","/items/emp_tea_leaf","/items/garnet","/items/jade","/items/amethyst","/items/magnet","/items/golem_essence","/items/stunning_blow","/items/large_treasure_chest"],"/monsters/manticore":["/items/large_treasure_chest"],"/monsters/marine_huntress":["/items/pearl","/items/marine_scale","/items/aqua_essence","/items/silencing_shot","/items/aqua_arrow","/items/rain_of_arrows","/items/mystic_aura","/items/blue_key_fragment","/items/basic_defense_charm","/items/advanced_defense_charm","/items/medium_treasure_chest"],"/monsters/myconid":["/items/cocoon","/items/black_tea_leaf","/items/burble_tea_leaf","/items/amber","/items/jungle_essence","/items/toxic_pollen","/items/small_treasure_chest"],"/monsters/nom_nom":["/items/blackberry","/items/strawberry","/items/orange","/items/plum","/items/green_tea_leaf","/items/black_tea_leaf","/items/burble_tea_leaf","/items/pearl","/items/aqua_essence","/items/impale","/items/small_treasure_chest"],"/monsters/novice_sorcerer":["/items/plum","/items/linen_fabric","/items/sorcerers_sole","/items/sorcerer_essence","/items/quick_aid","/items/water_strike","/items/medium_treasure_chest"],"/monsters/panda":["/items/beast_hide","/items/bamboo_branch","/items/wheat","/items/egg","/items/peach","/items/dragon_fruit","/items/star_fruit","/items/green_tea_leaf","/items/red_tea_leaf","/items/emp_tea_leaf","/items/panda_fluff","/items/bear_essence","/items/toughness","/items/medium_treasure_chest"],"/monsters/polar_bear":["/items/beast_hide","/items/crimson_milk","/items/rainbow_milk","/items/holy_milk","/items/moolong_tea_leaf","/items/red_tea_leaf","/items/emp_tea_leaf","/items/polar_bear_fluff","/items/bear_essence","/items/frenzy","/items/fierce_aura","/items/large_treasure_chest"],"/monsters/porcupine":["/items/rough_hide","/items/cotton","/items/green_tea_leaf","/items/quick_shot","/items/blue_key_fragment","/items/small_treasure_chest"],"/monsters/rabid_rabbit":["/items/large_treasure_chest"],"/monsters/rat":["/items/rough_hide","/items/wheat","/items/sugar","/items/cheese","/items/verdant_cheese","/items/azure_cheese","/items/poke","/items/blue_key_fragment","/items/small_treasure_chest"],"/monsters/red_panda":["/items/beast_hide","/items/red_panda_fluff","/items/bear_essence","/items/berserk","/items/frenzy","/items/maim","/items/cleave","/items/insanity","/items/brown_key_fragment","/items/basic_stamina_charm","/items/basic_melee_charm","/items/advanced_stamina_charm","/items/advanced_melee_charm","/items/large_treasure_chest"],"/monsters/sea_snail":["/items/wheat","/items/snail_shell","/items/green_tea_leaf","/items/black_tea_leaf","/items/burble_tea_leaf","/items/aqua_essence","/items/toughness","/items/small_treasure_chest"],"/monsters/skunk":["/items/rough_hide","/items/blueberry","/items/green_tea_leaf","/items/scratch","/items/blue_key_fragment","/items/small_treasure_chest"],"/monsters/slimy":["/items/apple","/items/green_tea_leaf","/items/minor_heal","/items/water_strike","/items/blue_key_fragment","/items/small_treasure_chest"],"/monsters/snake":["/items/reptile_hide","/items/egg","/items/snake_fang","/items/swamp_essence","/items/poke","/items/small_treasure_chest"],"/monsters/soul_hunter":["/items/umbral_leather","/items/red_tea_leaf","/items/emp_tea_leaf","/items/soul_fragment","/items/abyssal_essence","/items/silencing_shot","/items/flame_arrow","/items/critical_aura","/items/large_treasure_chest"],"/monsters/squawker":["/items/large_treasure_chest"],"/monsters/stalactite_golem":["/items/red_tea_leaf","/items/emp_tea_leaf","/items/garnet","/items/jade","/items/amethyst","/items/stalactite_shard","/items/golem_essence","/items/spike_shell","/items/toughness","/items/guardian_aura","/items/large_treasure_chest"],"/monsters/swampy":["/items/cocoon","/items/blueberry","/items/blackberry","/items/apple","/items/orange","/items/green_tea_leaf","/items/black_tea_leaf","/items/swamp_essence","/items/sweep","/items/small_treasure_chest"],"/monsters/the_kraken":["/items/large_treasure_chest"],"/monsters/the_watcher":["/items/eye_of_the_watcher","/items/eyessence","/items/precision","/items/steady_shot","/items/aqua_arrow","/items/flame_arrow","/items/speed_aura","/items/white_key_fragment","/items/basic_ranged_charm","/items/advanced_ranged_charm","/items/large_treasure_chest"],"/monsters/tidal_conjuror":["/items/large_treasure_chest"],"/monsters/treant":["/items/log","/items/birch_log","/items/cedar_log","/items/purpleheart_log","/items/ginkgo_log","/items/redwood_log","/items/arcane_log","/items/bamboo_branch","/items/amber","/items/treant_bark","/items/jungle_essence","/items/toxic_pollen","/items/entangle","/items/guardian_aura","/items/small_treasure_chest"],"/monsters/turtle":["/items/reptile_hide","/items/egg","/items/orange","/items/plum","/items/peach","/items/pearl","/items/turtle_shell","/items/aqua_essence","/items/toughness","/items/taunt","/items/small_treasure_chest"],"/monsters/vampire":["/items/umbral_hide","/items/red_tea_leaf","/items/emp_tea_leaf","/items/moonstone","/items/vampire_fang","/items/twilight_essence","/items/vampirism","/items/puncture","/items/fierce_aura","/items/large_treasure_chest"],"/monsters/veyes":["/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/red_tea_leaf","/items/magnifying_glass","/items/eyessence","/items/precision","/items/medium_treasure_chest"],"/monsters/werewolf":["/items/umbral_hide","/items/red_tea_leaf","/items/emp_tea_leaf","/items/moonstone","/items/werewolf_claw","/items/twilight_essence","/items/berserk","/items/maim","/items/insanity","/items/large_treasure_chest"],"/monsters/zombie":["/items/umbral_hide","/items/green_tea_leaf","/items/black_tea_leaf","/items/burble_tea_leaf","/items/moolong_tea_leaf","/items/red_tea_leaf","/items/emp_tea_leaf","/items/twilight_essence","/items/toughness","/items/maim","/items/natures_veil","/items/large_treasure_chest"],"/monsters/zombie_bear":["/items/large_treasure_chest"]};
 
   const NAME_OVERRIDES = {
+    '/items/philosophers_mirror': '贤者之镜',
     '/items/pathbreaker_boots': '开路者靴',
     '/items/pathfinder_boots': '探路者靴',
     '/items/pathseeker_boots': '寻路者靴',
@@ -1210,29 +1211,66 @@
     }
   }
 
-  function collectSpawnMonsters(raw, out, depth) {
+  // 收集战斗区域的怪物刷新条目（保留 difficultyTier，用于按难度计算掉落）
+  function collectSpawnEntries(raw, out, depth) {
     if (!raw || depth < 0) return;
     if (Array.isArray(raw) || typeof raw.values === 'function') {
       const vals = Array.from(raw.values ? raw.values() : raw);
-      for (let i = 0; i < vals.length; i++) collectSpawnMonsters(vals[i], out, depth - 1);
+      for (let i = 0; i < vals.length; i++) collectSpawnEntries(vals[i], out, depth - 1);
       return;
     }
     if (typeof raw !== 'object') return;
     if (raw.combatMonsterHrid) {
-      if (out.indexOf(raw.combatMonsterHrid) === -1) out.push(raw.combatMonsterHrid);
+      out.push({
+        hrid: raw.combatMonsterHrid,
+        tier: Number(raw.difficultyTier) || 0
+      });
       return;
     }
     const keys = Object.keys(raw);
     for (let i = 0; i < keys.length; i++) {
       if (keys[i] === 'rewardDropTable') continue;
-      collectSpawnMonsters(raw[keys[i]], out, depth - 1);
+      collectSpawnEntries(raw[keys[i]], out, depth - 1);
     }
   }
 
-  function actionOutputs(action, monsters) {
+  function collectSpawnMonsters(raw, out, depth) {
+    const entries = [];
+    collectSpawnEntries(raw, entries, depth);
+    for (let i = 0; i < entries.length; i++) {
+      if (out.indexOf(entries[i].hrid) === -1) out.push(entries[i].hrid);
+    }
+  }
+
+  // 游戏公式：min(1, (1 + 0.1*T) * (dropRate + dropRatePerDifficultyTier*T))
+  function scaledDropRate(entry, tier) {
+    if (!entry) return 0;
+    const t = Number(tier) || 0;
+    const base = Number(entry.dropRate) || 0;
+    const per = Number(entry.dropRatePerDifficultyTier) || 0;
+    return Math.min(1, (1 + 0.1 * t) * (base + per * t));
+  }
+
+  // 按难度收集掉落物：rate <= 0 的条目在该难度不会掉落，不能算进产出
+  function addDropItemsAtTier(out, table, tier) {
+    if (!Array.isArray(table)) return;
+    for (let i = 0; i < table.length; i++) {
+      const d = table[i];
+      if (!d || !d.itemHrid) continue;
+      // 没有 dropRate 字段（如某些静态产出表）按始终可得处理
+      if (d.dropRate == null && d.dropRatePerDifficultyTier == null) {
+        addOutputHrid(out, d.itemHrid);
+        continue;
+      }
+      if (scaledDropRate(d, tier) > 1e-7) addOutputHrid(out, d.itemHrid);
+    }
+  }
+
+  function actionOutputs(action, monsters, tier) {
+    const T = Number(tier) || 0;
     const out = [];
-    addDropItems(out, action.dropTable);
-    addDropItems(out, action.essenceDropTable);
+    addDropItemsAtTier(out, action.dropTable, T);
+    addDropItemsAtTier(out, action.essenceDropTable, T);
     addDropItems(out, action.rareDropTable);
     if (Array.isArray(action.outputItems)) {
       for (let i = 0; i < action.outputItems.length; i++) {
@@ -1240,21 +1278,29 @@
       }
     }
     if (action.combatZoneInfo) {
-      const spawns = [];
-      collectSpawnMonsters(action.combatZoneInfo.fightInfo, spawns, 4);
-      collectSpawnMonsters(action.combatZoneInfo.dungeonInfo, spawns, 4);
-      for (let i = 0; i < spawns.length; i++) {
-        const m = monsters[spawns[i]];
+      const entries = [];
+      collectSpawnEntries(action.combatZoneInfo.fightInfo, entries, 4);
+      collectSpawnEntries(action.combatZoneInfo.dungeonInfo, entries, 4);
+      const seen = {};
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i];
+        if (!e.hrid || seen[e.hrid]) continue;
+        seen[e.hrid] = true;
+        const effTier = e.tier + T;   // 游戏：spawn.difficultyTier + 选择的难度
+        const m = monsters[e.hrid];
         if (m) {
-          addDropItems(out, m.dropTable);
-          addDropItems(out, m.rareDropTable);
+          addDropItemsAtTier(out, m.dropTable, effTier);
+          addDropItems(out, m.rareDropTable);   // 稀有不随难度缩放
         }
-        if (MONSTER_DROPS[spawns[i]]) {
-          const fallback = MONSTER_DROPS[spawns[i]];
+        if (!m && MONSTER_DROPS[e.hrid]) {
+          // 内置兜底表没有难度信息，只能按始终可得处理
+          const fallback = MONSTER_DROPS[e.hrid];
           for (let j = 0; j < fallback.length; j++) addOutputHrid(out, fallback[j]);
         }
       }
-      addDropItems(out, action.combatZoneInfo.dungeonInfo && action.combatZoneInfo.dungeonInfo.rewardDropTable);
+      // 地牢奖励表也按难度缩放
+      const dr = action.combatZoneInfo.dungeonInfo && action.combatZoneInfo.dungeonInfo.rewardDropTable;
+      addDropItemsAtTier(out, dr, T);
     }
     return out;
   }
@@ -1287,7 +1333,7 @@
     const actions = mapFromData(data, ['actionDetailMap', 'actionDetailMaps', 'actions', 'actionMap']);
     const types = mapFromData(data, ['actionTypeDetailMap', 'actionTypeDetailMaps', 'actionTypeMap', 'actionTypes']);
     const categories = mapFromData(data, ['actionCategoryDetailMap', 'actionCategoryDetailMaps', 'actionCategoryMap', 'actionCategories']);
-    const monsters = mapFromData(data, ['monsterDetailMap', 'monsterDetailMaps', 'monsterMap', 'monsterDetailDict', 'monsters']);
+    const monsters = mapFromData(data, ['combatMonsterDetailMap', 'combatMonsterDetailMaps', 'monsterDetailMap', 'monsterDetailMaps', 'monsterMap', 'monsterDetailDict', 'monsters']);
     const actionKeys = Object.keys(actions);
     const itemByName = {};
     if (rt.catalog) {
@@ -1340,17 +1386,22 @@
         const rawMax = Number(a.maxDifficulty);
         const areaOrder = Number(cat.sortIndex) || 999;
         const actionOrder = Number(a.sortIndex) || 999;
+        const maxDifficulty = isFinite(rawMax) && rawMax >= 0 ? rawMax : (isDungeon ? 2 : 5);
+        // 各难度对应产出（T0..Tmax）——高难度专属掉落不能出现在低难度里
+        const tierOutputs = [];
+        for (let t = 0; t <= maxDifficulty; t++) tierOutputs.push(actionOutputs(a, monsters, t));
         const rec = {
           actionHrid: a.hrid,
           name: combatNameZh(a.nameZh || a.name || a.hrid),
           categoryHrid: categoryHrid,
           categoryName: catName,
           mode: mode,
-          maxDifficulty: isFinite(rawMax) && rawMax >= 0 ? rawMax : (isDungeon ? 2 : 5),
+          maxDifficulty: maxDifficulty,
           maxPartySize: Number(a.maxPartySize) || 0,
           areaOrder: areaOrder,
           actionOrder: actionOrder,
-          outputs: actionOutputs(a, monsters)
+          outputs: tierOutputs[0] || [],
+          tierOutputs: tierOutputs
         };
         result.combat[mode].push(rec);
         continue;
@@ -1529,6 +1580,20 @@
     const keep = [];
     for (let i = 0; i < state.actions.length; i++) {
       const a = state.actions[i];
+      // 战斗动作：按当前 tierOutputs 重新同步产出（旧版本产出含高难度专属掉落）
+      if (a.kind === 'combat' && rt.actionData && rt.actionData.combat) {
+        const modes = rt.actionData.combat;
+        const mode = a.mode || 'solo';
+        const rec = (modes[mode] || []).find(function (x) { return x.actionHrid === a.actionHrid; });
+        const t = Math.max(0, Number(a.tier) || 0);
+        if (rec && rec.tierOutputs && rec.tierOutputs[t]) {
+          const fresh = rec.tierOutputs[t].filter(isTradableHrid);
+          if (JSON.stringify(fresh) !== JSON.stringify(a.outputs || [])) {
+            a.outputs = fresh;
+            changed = true;
+          }
+        }
+      }
       const raw = a.outputs && a.outputs.length
         ? a.outputs
         : state.swaps.filter(function (s) { return (s.actionIds || []).indexOf(a.id) !== -1; })
@@ -2895,9 +2960,11 @@
     }
     let selectedHtml = '';
     if (selected) {
+      const curTier = Math.max(0, Number(d.tier) || 0);
+      const tierOuts = (selected.tierOutputs && selected.tierOutputs[curTier]) || selected.outputs || [];
       selectedHtml = '<div class="mwi-action-selected">' +
-        '<b>' + esc(selected.name + ' T' + (Number(d.tier) || 0)) + '</b>' +
-        '<span class="mwi-dim">产出 ' + selected.outputs.length + ' 项</span></div>';
+        '<b>' + esc(selected.name + ' T' + curTier) + '</b>' +
+        '<span class="mwi-dim">产出 ' + tierOuts.length + ' 项</span></div>';
     }
     return '<div class="mwi-action-form">' +
       '<div class="mwi-action-tabs">' + modeBtns + '</div>' +
@@ -3004,7 +3071,11 @@
         categoryHrid: act.categoryHrid
       };
     }
-    if (!act.outputs || !act.outputs.length) {
+    // 战斗动作按所选难度取产出：高难度专属掉落不应出现在低难度清单里
+    const actOutputs = (group.kind === 'combat' && act.tierOutputs && act.tierOutputs[group.tier])
+      ? act.tierOutputs[group.tier]
+      : act.outputs;
+    if (!actOutputs || !actOutputs.length) {
       showNotice('该动作没有可自动带入的固定产出');
       return;
     }
@@ -3017,10 +3088,10 @@
     }
     const id = uid();
     group.id = id;
-    group.outputs = act.outputs.slice();
+    group.outputs = actOutputs.slice();
     state.actions.push(group);
-    for (let i = 0; i < act.outputs.length; i++) {
-      const hrid = act.outputs[i];
+    for (let i = 0; i < actOutputs.length; i++) {
+      const hrid = actOutputs[i];
       const key = hrid + '|0|' + INV_LOC;
       const existing = state.swaps.find(function (s) {
         return s.hrid + '|' + s.enh + '|' + (s.loc || INV_LOC) === key;
@@ -4572,6 +4643,11 @@
     if (obj.itemDetailMap) {
       rt.catalog = buildCatalog(obj.itemDetailMap);
       rt.catalogSource = 'ws';
+      // WS 的 init_client_data 也带 actionDetailMap 等，可据此重建动作数据
+      if (obj.actionDetailMap) {
+        try { buildActionData(obj); } catch (e) { /* ignore */ }
+        try { pruneActionOutputs(); } catch (e) { /* ignore */ }
+      }
       if (needsNames()) loadNames(false);
       scheduleRender();
     }
