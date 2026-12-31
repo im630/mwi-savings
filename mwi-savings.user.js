@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         银河奶牛 · 攒钱计划
 // @namespace    mwi.savings
-// @version      0.9.10
+// @version      1.0.0
 // @author       im630
 // @license      MIT
 // @description  通过添加心愿装备/资源，自动评估购买心愿物品的攒钱进展。同时支持添加置换物品，能够更方便生活佬攒钱转战斗或者战斗佬攒钱更新装备。
@@ -387,6 +387,9 @@
     '/items/expert_coffee_crate': '专家咖啡箱'
   };
 
+  // 2026-12 大更新新增内容的中文名兜底（运行时优先用游戏官方语言资源，这里防止资源抓取失败）
+  const NEW_ZH_FALLBACK = {"items":{"/items/constellation_token":"星座代币","/items/guild_token":"公会代币","/items/green_guild_credit":"绿色公会信用点","/items/brown_guild_credit":"棕色公会信用点","/items/white_guild_credit":"白色公会信用点","/items/blue_guild_credit":"蓝色公会信用点","/items/purple_guild_credit":"紫色公会信用点","/items/red_guild_credit":"红色公会信用点","/items/silver_guild_credit":"银色公会信用点","/items/gold_guild_credit":"金色公会信用点","/items/constellation_chest":"星座宝箱","/items/constellation_refinement_chest":"星座精炼宝箱","/items/dragon_key_fragment":"巨龙钥匙碎片","/items/constellation_entry_key":"星座钥匙","/items/constellation_chest_key":"星座宝箱钥匙","/items/dragon_scale_coffee":"龙鳞咖啡","/items/taurus_slasher":"金牛关刀","/items/taurus_slasher_refined":"金牛关刀 ★","/items/explorers_watch":"探索家手环","/items/explorers_watch_refined":"探索家手环 ★","/items/orions_shield":"猎户盾","/items/orions_shield_refined":"猎户盾 ★","/items/explorers_hat":"探索家帽","/items/explorers_hat_refined":"探索家帽 ★","/items/explorers_gloves":"探索家手套","/items/explorers_gloves_refined":"探索家手套 ★","/items/gemini_gloves":"双子手套","/items/gemini_gloves_refined":"双子手套 ★","/items/explorers_boots":"探索家靴","/items/explorers_boots_refined":"探索家靴 ★","/items/talisman_belt":"符石腰带","/items/dragon_belt":"巨龙腰带","/items/orions_belt":"猎户腰带","/items/orions_belt_refined":"猎户腰带 ★","/items/eternal_milk":"永恒牛奶","/items/eternal_cheese":"永恒奶酪","/items/ancient_log":"远古原木","/items/ancient_lumber":"远古木板","/items/dragon_hide":"龙皮","/items/dragon_leather":"龙皮革","/items/ethereal_fiber":"空灵纤维","/items/ethereal_fabric":"空灵布料","/items/dragon_scale":"龙鳞","/items/dragon_claw":"龙爪","/items/elder_eye":"远古巨龙之眼","/items/gemini_sigil":"双子印记","/items/orions_light":"猎户之光","/items/orions_star":"猎户之星","/items/dracos_eye":"天龙之眼","/items/taurus_horn":"金牛之角","/items/constellation_refinement_shard":"星座精炼碎片","/items/explorers_compass":"探索家罗盘","/items/constellation_essence":"星座精华","/items/basic_talisman_core":"基础符石核心","/items/advanced_talisman_core":"高级符石核心","/items/expert_talisman_core":"专家符石核心","/items/creation_rune":"创造符文","/items/change_rune":"变化符文","/items/destruction_rune":"毁灭符文","/items/power_rune":"力量符文","/items/chaos_rune":"混沌符文","/items/purity_rune":"纯净符文","/items/balance_rune":"平衡符文","/items/infinity_rune":"无限符文","/items/reshaping_orb":"重塑灵珠","/items/reforging_orb":"重铸灵珠","/items/focus_orb":"专注灵珠","/items/mutation_orb":"突变灵珠","/items/exchange_orb":"置换灵珠","/items/attunement_orb":"调谐灵珠","/items/binding_orb":"锁定灵珠"},"actions":{"/actions/milking/eternal_holy_cow":"永恒神圣奶牛","/actions/foraging/ethereal_radiant_fiber":"空灵光辉纤维","/actions/woodcutting/ancient_arcane_tree":"远古奥秘树","/actions/cheesesmithing/taurus_slasher":"金牛关刀","/actions/cheesesmithing/eternal_cheese":"永恒奶酪","/actions/cheesesmithing/taurus_slasher_refined":"金牛关刀 ★","/actions/crafting/orions_shield":"猎户盾","/actions/crafting/ancient_lumber":"远古木板","/actions/crafting/basic_talisman_core":"基础符石核心","/actions/crafting/reshaping_orb":"重塑灵珠","/actions/crafting/constellation_entry_key":"星座钥匙","/actions/crafting/constellation_chest_key":"星座宝箱钥匙","/actions/crafting/explorers_watch":"探索家手环","/actions/crafting/reforging_orb":"重铸灵珠","/actions/crafting/focus_orb":"专注灵珠","/actions/crafting/orions_shield_refined":"猎户盾 ★","/actions/crafting/advanced_talisman_core":"高级符石核心","/actions/crafting/mutation_orb":"突变灵珠","/actions/crafting/exchange_orb":"置换灵珠","/actions/crafting/expert_talisman_core":"专家符石核心","/actions/crafting/attunement_orb":"调谐灵珠","/actions/crafting/explorers_watch_refined":"探索家手环 ★","/actions/crafting/binding_orb":"锁定灵珠","/actions/tailoring/gemini_gloves":"双子手套","/actions/tailoring/dragon_leather":"龙皮革","/actions/tailoring/ethereal_fabric":"空灵布料","/actions/tailoring/explorers_boots":"探索家靴","/actions/tailoring/explorers_hat":"探索家帽","/actions/tailoring/explorers_gloves":"探索家手套","/actions/tailoring/talisman_belt":"符石腰带","/actions/tailoring/gemini_gloves_refined":"双子手套 ★","/actions/tailoring/dragon_belt":"巨龙腰带","/actions/tailoring/explorers_boots_refined":"探索家靴 ★","/actions/tailoring/explorers_hat_refined":"探索家帽 ★","/actions/tailoring/explorers_gloves_refined":"探索家手套 ★","/actions/tailoring/orions_belt":"猎户腰带","/actions/tailoring/orions_belt_refined":"猎户腰带 ★","/actions/brewing/dragon_scale_coffee":"龙鳞咖啡","/actions/combat/frostfire_dragon":"冰火龙","/actions/combat/evergreen_dragon":"常青龙","/actions/combat/sky_dragon":"天空龙","/actions/combat/dragon_planet":"巨龙星球","/actions/combat/constellation_temple":"星座神殿"},"categories":{"/action_categories/foraging/mirage_nebula":"蜃景星云","/action_categories/crafting/talisman":"符石","/action_categories/tailoring/belt":"腰带","/action_categories/combat/dragon_planet":"巨龙星球"}};
+
   const DEFAULT_STATE = function () {
     return {
       version: 1,
@@ -401,6 +404,7 @@
   let state = loadState();
   let saveTimer = null;
   let renderTimer = null;
+  let renderDeferred = false;
   let inventoryRefreshTimer = null;
   let spriteBaseCache = null;
   let styleInjected = false;
@@ -412,6 +416,12 @@
     names: null,
     namesLoading: false,
     namesError: '',
+    localeNames: null,
+    localeIsZh: false,
+    localeLoading: false,
+    localeTimer: null,
+    clientData: null,
+    clientRaw: '',
     inventory: [],
     inventoryRaw: null,
     inventoryLoading: false,
@@ -845,11 +855,16 @@
   }
 
   function zhName(hrid) {
+    // 优先使用游戏官方本地化名称（自动覆盖新版本新增的装备 / 采集产物）
+    const loc = rt.localeNames && rt.localeNames.itemNames && rt.localeNames.itemNames[hrid];
+    if (loc && rt.localeIsZh) return loc;
+    const fb = NEW_ZH_FALLBACK.items && NEW_ZH_FALLBACK.items[hrid];
+    if (fb) return fb;
     const ov = nameOverride(hrid);
     if (ov) return ov;
     if (rt.nameCache[hrid] !== undefined) return rt.nameCache[hrid];
     const it = rt.catalog && rt.catalog[hrid];
-    const v = (rt.names && rt.names[hrid]) || (it && it.nameZh) || '';
+    const v = (rt.names && rt.names[hrid]) || (it && it.nameZh) || loc || '';
     rt.nameCache[hrid] = v;
     return v;
   }
@@ -877,7 +892,7 @@
   function icon(hrid) {
     const base = spriteBase();
     if (!base) return '<span class="mwi-icon-ph">?</span>';
-    return '<svg class="mwi-icon" aria-hidden="true"><use href="' + esc(base) + '#' + esc(hrid.replace('/items/', '')) + '"></use></svg>';
+    return '<svg class="mwi-sv-icon" aria-hidden="true"><use href="' + esc(base) + '#' + esc(hrid.replace('/items/', '')) + '"></use></svg>';
   }
 
   // 带「点击去市场」的图标：data-act="goto-market"，由 onClick 分派
@@ -1055,7 +1070,22 @@
     return out;
   }
 
+  function isOverlayEditing() {
+    const a = document.activeElement;
+    if (!a || !rt.overlay || !rt.overlay.contains(a)) return false;
+    return a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || !!a.isContentEditable;
+  }
+
   function scheduleRender() {
+    // 正在输入框（尤其中文输入法组词）时，不重建整个面板：
+    // 否则会打断输入法组词、收起搜索结果，新物品刚同步进来时就会表现为「搜不到」。
+    // 库存等数据已经先写入 rt，等失焦后再统一刷新界面即可。
+    if (isOverlayEditing()) {
+      renderDeferred = true;
+      if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+      return;
+    }
+    renderDeferred = false;
     if (renderTimer) clearTimeout(renderTimer);
     renderTimer = setTimeout(function () {
       renderTimer = null;
@@ -1267,10 +1297,16 @@
   }
 
   function actionOutputs(action, monsters, tier) {
-    const T = Number(tier) || 0;
+    const hasTier = tier != null && isFinite(Number(tier));
+    const T = hasTier ? Math.max(0, Number(tier) || 0) : 0;
     const out = [];
-    addDropItemsAtTier(out, action.dropTable, T);
-    addDropItemsAtTier(out, action.essenceDropTable, T);
+    // 生活动作（采集/制作）没有难度概念：保留全部产出一项不落
+    function addTable(table) {
+      if (hasTier) addDropItemsAtTier(out, table, T);
+      else addDropItems(out, table);
+    }
+    addTable(action.dropTable);
+    addTable(action.essenceDropTable);
     addDropItems(out, action.rareDropTable);
     if (Array.isArray(action.outputItems)) {
       for (let i = 0; i < action.outputItems.length; i++) {
@@ -1289,7 +1325,8 @@
         const effTier = e.tier + T;   // 游戏：spawn.difficultyTier + 选择的难度
         const m = monsters[e.hrid];
         if (m) {
-          addDropItemsAtTier(out, m.dropTable, effTier);
+          if (hasTier) addDropItemsAtTier(out, m.dropTable, effTier);
+          else addDropItems(out, m.dropTable);
           addDropItems(out, m.rareDropTable);   // 稀有不随难度缩放
         }
         if (!m && MONSTER_DROPS[e.hrid]) {
@@ -1300,7 +1337,8 @@
       }
       // 地牢奖励表也按难度缩放
       const dr = action.combatZoneInfo.dungeonInfo && action.combatZoneInfo.dungeonInfo.rewardDropTable;
-      addDropItemsAtTier(out, dr, T);
+      if (hasTier) addDropItemsAtTier(out, dr, T);
+      else addDropItems(out, dr);
     }
     return out;
   }
@@ -1325,8 +1363,34 @@
 
   function actionZhName(a) {
     if (!a) return '';
+    const hrid = a.hrid || a.actionHrid || '';
+    const loc = rt.localeNames && rt.localeNames.actionNames && rt.localeNames.actionNames[hrid];
+    if (loc && rt.localeIsZh) return loc;
+    const fb = NEW_ZH_FALLBACK.actions && NEW_ZH_FALLBACK.actions[hrid];
+    if (fb) return fb;
     if (a.nameZh) return a.nameZh;
-    return actionNameByEnglish(a.name || a.hrid || '');
+    return actionNameByEnglish(a.name || hrid) || loc || '';
+  }
+
+  function officialActionName(hrid, fallback) {
+    const loc = rt.localeNames && rt.localeNames.actionNames && rt.localeNames.actionNames[hrid];
+    if (loc && rt.localeIsZh) return loc;
+    const fb = NEW_ZH_FALLBACK.actions && NEW_ZH_FALLBACK.actions[hrid];
+    if (fb) return fb;
+    return fallback || loc || '';
+  }
+
+  function officialActionTypeName(hrid) {
+    const loc = rt.localeNames && rt.localeNames.actionTypeNames && rt.localeNames.actionTypeNames[hrid];
+    return loc && rt.localeIsZh ? loc : '';
+  }
+
+  function officialCategoryName(hrid, catEnglish, fallbackNameZh) {
+    const loc = rt.localeNames && rt.localeNames.actionCategoryNames && rt.localeNames.actionCategoryNames[hrid];
+    if (loc && rt.localeIsZh) return loc;
+    const fb = NEW_ZH_FALLBACK.categories && NEW_ZH_FALLBACK.categories[hrid];
+    if (fb) return fb;
+    return ZONE_ZH[catEnglish] || fallbackNameZh || loc || catEnglish || '';
   }
 
   function buildActionData(data) {
@@ -1379,7 +1443,7 @@
         const info = a.combatZoneInfo || {};
         const cat = categories[categoryHrid] || {};
         const catEnglish = cat.name || categoryHrid;
-        const catName = ZONE_ZH[catEnglish] || cat.nameZh || catEnglish;
+        const catName = officialCategoryName(categoryHrid, catEnglish, cat.nameZh);
         const isDungeon = !!info.isDungeon;
         const isCategoryNamedAction = String(a.name || '').toLowerCase() === String(catEnglish || '').toLowerCase();
         const mode = isDungeon ? 'dungeon' : (isCategoryNamedAction ? 'planet' : 'solo');
@@ -1392,10 +1456,11 @@
         for (let t = 0; t <= maxDifficulty; t++) tierOutputs.push(actionOutputs(a, monsters, t));
         const rec = {
           actionHrid: a.hrid,
-          name: combatNameZh(a.nameZh || a.name || a.hrid),
+          name: officialActionName(a.hrid, a.nameZh || combatNameZh(a.name || a.hrid)),
           categoryHrid: categoryHrid,
           categoryName: catName,
           mode: mode,
+          isCategoryAction: isCategoryNamedAction,
           maxDifficulty: maxDifficulty,
           maxPartySize: Number(a.maxPartySize) || 0,
           areaOrder: areaOrder,
@@ -1426,7 +1491,21 @@
           result.lifeTypes.push(t);
         }
       } else if (!typeMeta) {
-        continue;
+        // 新版可能新增生活动作类型（如特殊类型）：不再丢弃，按动态类型收录
+        const typeName = officialActionTypeName(typeHrid) || (types[typeHrid] && (types[typeHrid].nameZh || types[typeHrid].name)) || typeHrid.replace('/action_types/', '');
+        if (!typeName) continue;
+        typeMeta = { label: typeName, order: 90 + (Number(types[typeHrid] && types[typeHrid].sortIndex) || 0) };
+        if (!lifeTypesByKey[typeKey]) {
+          const t = {
+            key: typeKey,
+            typeHrid: typeHrid,
+            label: typeName,
+            order: typeMeta.order,
+            actionHrid: a.hrid
+          };
+          lifeTypesByKey[typeKey] = t;
+          result.lifeTypes.push(t);
+        }
       }
       const cat = categories[categoryHrid] || {};
       const outputs = actionOutputs(a, monsters);
@@ -1440,7 +1519,7 @@
         actionName: a.nameZh || a.name || a.hrid,
         nameZh: a.nameZh || '',
         categoryHrid: categoryHrid,
-        categoryName: ZONE_ZH[cat.name] || cat.name || '',
+        categoryName: officialCategoryName(categoryHrid, cat.name, cat.nameZh),
         outputs: outputs
       });
     }
@@ -1451,6 +1530,7 @@
       const act = result.combat.planet[i];
       const cur = planetByCategory[act.categoryHrid];
       if (!cur ||
+          act.isCategoryAction ||
           act.name === act.categoryName ||
           act.maxPartySize > cur.maxPartySize) {
         planetByCategory[act.categoryHrid] = act;
@@ -1474,10 +1554,7 @@
     rt.actionData = result;
   }
 
-  function readClientData() {
-    const ls = getPageLS();
-    if (!ls) return null;
-    const raw = ls.getItem('initClientData');
+  function parseClientData(raw) {
     if (!raw) return null;
     let obj = null;
     try {
@@ -1492,12 +1569,42 @@
     return null;
   }
 
+  function readClientData() {
+    const ls = getPageLS();
+    if (!ls) return null;
+    const raw = ls.getItem('initClientData');
+    if (!raw) return null;
+    rt.clientRaw = raw;
+    return parseClientData(raw);
+  }
+
+  // 游戏在 WS init_client_data 抵达后才把最新 initClientData 写入 localStorage；
+  // 定时检查 raw 变化，防止脚本启动过早或 WS 漏包导致目录/动作表停留在旧版本。
+  function checkClientDataChanged() {
+    const ls = getPageLS();
+    if (!ls) return;
+    let raw = null;
+    try { raw = ls.getItem('initClientData'); } catch (e) { return; }
+    if (!raw || raw === rt.clientRaw) return;
+    rt.clientRaw = raw;
+    const data = parseClientData(raw);
+    if (!data || !data.itemDetailMap) return;
+    rt.clientData = data;
+    rt.catalog = buildCatalog(data.itemDetailMap);
+    rt.catalogSource = 'localStorage';
+    try { buildActionData(data); } catch (e) { /* ignore */ }
+    try { pruneActionOutputs(); } catch (e) { /* ignore */ }
+    if (needsNames()) loadNames(false);
+    scheduleRender();
+  }
+
   function initCatalog() {
     const cached = readCatalogCache();
     if (cached) { rt.catalog = cached; rt.catalogSource = 'cache'; }
     const data = readClientData();
     const map = data && data.itemDetailMap;
     if (map) {
+      rt.clientData = data;
       rt.catalog = buildCatalog(map);
       rt.catalogSource = 'localStorage';
       try { buildActionData(data); } catch (e) { rt.actionData = null; console.warn('[攒钱] 动作数据解析失败', e); }
@@ -1551,9 +1658,10 @@
           if (it && it.hrid && it.nameZh) map[it.hrid] = it.nameZh;
         }
         if (Object.keys(map).length) {
-          rt.names = map;
+          // 保留已从游戏官方语言资源合并进来的名字（新版本物品名优先）
+          rt.names = Object.assign({}, map, rt.names || {});
           rt.nameCache = Object.create(null);
-          try { writeStore(NAMES_KEY, { ts: Date.now(), data: map }); } catch (e) { /* 容量 */ }
+          try { writeStore(NAMES_KEY, { ts: Date.now(), data: rt.names }); } catch (e) { /* 容量 */ }
         }
         lastErr = null;
         break;
@@ -1572,6 +1680,279 @@
   function isTradableHrid(hrid) {
     const it = rt.catalog && rt.catalog[hrid];
     return !it || it.tradable !== false;
+  }
+
+  /* ---------------------------- 游戏官方本地化名称 ---------------------------- */
+  // 远程名称包（@c3d.gg/mwi-types）更新滞后，新装备/新采集产物/新星球会没有中文名。
+  // 这里参照 MWITools，直接从游戏自身的 i18n / webpack chunk 读取官方语言资源。
+  function normalizeGameLocale(value) {
+    let raw = String(value == null ? '' : value).trim().replace(/_/g, '-');
+    if (!raw) return 'en';
+    let lower = raw.toLowerCase();
+    if (lower === 'zh-tw' || lower === 'zh-hant' || lower.indexOf('zh-hant-') === 0 || lower === 'zh-hk' || lower === 'zh-mo') return 'zh-TW';
+    if (lower === 'zh' || lower.indexOf('zh-') === 0) return 'zh';
+    let base = lower.split('-')[0];
+    return ['en', 'es', 'fr', 'pt', 'ja', 'ko', 'ru'].indexOf(base) !== -1 ? base : 'en';
+  }
+
+  function getGameLocale() {
+    try {
+      const ls = getPageLS();
+      return normalizeGameLocale(
+        (ls && ls.getItem('i18nextLng')) ||
+        (document.documentElement && document.documentElement.lang) ||
+        (pageWin.navigator && pageWin.navigator.language)
+      );
+    } catch (e) { return 'en'; }
+  }
+
+  function webpackQueues() {
+    const queues = [];
+    const targets = [];
+    function addTarget(t) { if (t && targets.indexOf(t) === -1) targets.push(t); }
+    addTarget(pageWin);
+    try { addTarget(window); } catch (e) { /* ignore */ }
+    try { addTarget(globalThis); } catch (e) { /* ignore */ }
+    for (let t = 0; t < targets.length; t++) {
+      try {
+        const target = targets[t];
+        const names = Object.getOwnPropertyNames(target || {});
+        for (let i = 0; i < names.length; i++) {
+          if (!/^webpack(?:Jsonp|Chunk)/i.test(names[i])) continue;
+          try {
+            if (Array.isArray(target[names[i]]) && queues.indexOf(target[names[i]]) === -1) queues.push(target[names[i]]);
+          } catch (e) { /* ignore */ }
+        }
+      } catch (e) { /* ignore */ }
+    }
+    return queues;
+  }
+
+  function webpackChunkEntries() {
+    const entries = [];
+    const queues = webpackQueues();
+    for (let i = 0; i < queues.length; i++) {
+      for (let j = 0; j < queues[i].length; j++) {
+        const entry = queues[i][j];
+        if (entry && entry[1] && typeof entry[1] === 'object') entries.push(entry);
+      }
+    }
+    return entries;
+  }
+
+  function localeModuleMap(entries) {
+    const result = Object.create(null);
+    const re = /["']\.\/([^"'\\]+)\/index\.js["']\s*:\s*\[\s*(\d+)\s*,\s*(\d+)\s*\]/g;
+    for (let i = 0; i < entries.length; i++) {
+      const factories = entries[i][1];
+      const ids = Object.keys(factories);
+      for (let j = 0; j < ids.length; j++) {
+        const factory = factories[ids[j]];
+        if (typeof factory !== 'function') continue;
+        let source = '';
+        try { source = Function.prototype.toString.call(factory); } catch (e) { continue; }
+        if (source.indexOf('./zh-TW/index.js') === -1) continue;
+        let m;
+        re.lastIndex = 0;
+        while ((m = re.exec(source))) result[normalizeGameLocale(m[1])] = String(m[2]);
+      }
+    }
+    return result;
+  }
+
+  function runLocaleFactory(factory) {
+    const module = { exports: {} };
+    const exports = module.exports;
+    const fakeRequire = function () { throw new Error('locale require'); };
+    fakeRequire.r = function (target) {
+      try {
+        Object.defineProperty(target, '__esModule', { value: true });
+      } catch (e) { /* ignore */ }
+    };
+    fakeRequire.d = function (target, nameOrDefinition, getter) {
+      const definition = typeof nameOrDefinition === 'object'
+        ? nameOrDefinition
+        : (function () { const o = {}; o[nameOrDefinition] = getter; return o; })();
+      const keys = Object.keys(definition || {});
+      for (let i = 0; i < keys.length; i++) {
+        const get = definition[keys[i]];
+        if (typeof get !== 'function' || Object.prototype.hasOwnProperty.call(target, keys[i])) continue;
+        Object.defineProperty(target, keys[i], { enumerable: true, get: get });
+      }
+    };
+    factory.call(exports, module, exports, fakeRequire);
+    return (module.exports && module.exports.default) || exports.default || module.exports;
+  }
+
+  function validLocaleResources(value) {
+    if (!value || typeof value !== 'object') return false;
+    function hasMap(v, prefix) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+      const keys = Object.keys(v);
+      for (let i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) return true;
+      return false;
+    }
+    return hasMap(value.itemNames, '/items/') && hasMap(value.actionNames, '/actions/') &&
+      hasMap(value.monsterNames, '/monsters/');
+  }
+
+  function i18nFromFiber(element) {
+    if (!element) return null;
+    let key = null;
+    try {
+      const keys = Reflect.ownKeys(element);
+      for (let i = 0; i < keys.length; i++) {
+        if (String(keys[i]).indexOf('__reactFiber$') === 0) { key = keys[i]; break; }
+      }
+    } catch (e) { return null; }
+    if (!key) return null;
+    let fiber = element[key];
+    for (let depth = 0; fiber && depth < 80; fiber = fiber.return, depth++) {
+      const candidates = [
+        fiber.memoizedProps && fiber.memoizedProps.i18n,
+        fiber.pendingProps && fiber.pendingProps.i18n,
+        fiber.stateNode && fiber.stateNode.props && fiber.stateNode.props.i18n,
+        fiber.stateNode && fiber.stateNode.i18n
+      ];
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i] && candidates[i].options && candidates[i].options.resources) return candidates[i];
+      }
+    }
+    return null;
+  }
+
+  function translationForLocale(i18n, locale) {
+    if (!i18n || !i18n.options || !i18n.options.resources) return null;
+    const resources = i18n.options.resources;
+    const keys = Object.keys(resources);
+    for (let i = 0; i < keys.length; i++) {
+      if (normalizeGameLocale(keys[i]) !== normalizeGameLocale(locale)) continue;
+      const bucket = resources[keys[i]];
+      if (bucket && bucket.translation) return bucket.translation;
+    }
+    return null;
+  }
+
+  function extractReactLocaleResources(locale) {
+    if (!document || !document.querySelector) return null;
+    const candidates = [];
+    function add(el) { if (el && candidates.indexOf(el) === -1) candidates.push(el); }
+    try {
+      add(document.querySelector('#root'));
+      add(document.querySelector('[class^="GamePage"]'));
+      add(document.body);
+    } catch (e) { /* ignore */ }
+    let any = false;
+    for (let i = 0; i < candidates.length; i++) if (i18nFromFiber(candidates[i])) { any = true; break; }
+    if (!any) {
+      let inspected = 0;
+      try {
+        const all = document.querySelectorAll('*');
+        for (let i = 0; i < all.length && inspected < 300; i++) {
+          const el = all[i];
+          let has = false;
+          try {
+            const keys = Reflect.ownKeys(el);
+            for (let j = 0; j < keys.length; j++) {
+              if (String(keys[j]).indexOf('__reactFiber$') === 0) { has = true; break; }
+            }
+          } catch (e) { has = false; }
+          if (has) { candidates.push(el); inspected++; }
+        }
+      } catch (e) { /* ignore */ }
+    }
+    for (let i = 0; i < candidates.length; i++) {
+      const res = translationForLocale(i18nFromFiber(candidates[i]), locale);
+      if (validLocaleResources(res)) return res;
+    }
+    return null;
+  }
+
+  function extractWebpackLocaleResources(locale) {
+    try {
+      const entries = webpackChunkEntries();
+      if (!entries.length) return null;
+      const expected = localeModuleMap(entries)[normalizeGameLocale(locale)];
+      if (!expected) return null;
+      for (let i = 0; i < entries.length; i++) {
+        const factories = entries[i][1];
+        const ids = Object.keys(factories);
+        for (let j = 0; j < ids.length; j++) {
+          if (ids[j] !== expected) continue;
+          const factory = factories[ids[j]];
+          if (typeof factory !== 'function') continue;
+          try {
+            const res = runLocaleFactory(factory);
+            if (validLocaleResources(res)) return res;
+          } catch (e) { /* try next */ }
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  function extractLocaleResources(locale) {
+    return extractReactLocaleResources(locale) || extractWebpackLocaleResources(locale);
+  }
+
+  function applyLocaleNames(res, locale) {
+    if (!validLocaleResources(res)) return false;
+    rt.localeNames = res;
+    rt.localeIsZh = /^zh/i.test(normalizeGameLocale(locale));
+    if (res.itemNames) {
+      const merged = Object.assign({}, rt.names || {});
+      const keys = Object.keys(res.itemNames);
+      for (let i = 0; i < keys.length; i++) merged[keys[i]] = res.itemNames[keys[i]];
+      rt.names = merged;
+      try { writeStore(NAMES_KEY, { ts: Date.now(), data: merged }); } catch (e) { /* ignore */ }
+    }
+    rt.nameCache = Object.create(null);
+    // 名称变化后重建动作数据（动作名 / 星球名 / 采集产物所属分类名等）
+    try {
+      if (rt.clientData) { buildActionData(rt.clientData); pruneActionOutputs(); }
+    } catch (e) { /* ignore */ }
+    scheduleRender();
+    return true;
+  }
+
+  function ensureLocaleNames() {
+    if (rt.localeNames) return true;
+    if (rt.localeLoading) return false;
+    rt.localeLoading = true;
+    try {
+      const locales = [];
+      function add(l) { l = normalizeGameLocale(l); if (l && locales.indexOf(l) === -1) locales.push(l); }
+      add('zh');
+      add('zh-TW');
+      add(getGameLocale());
+      for (let i = 0; i < locales.length; i++) {
+        const res = extractLocaleResources(locales[i]);
+        if (res && applyLocaleNames(res, locales[i])) return true;
+      }
+    } catch (e) {
+      console.warn('[攒钱] 读取游戏官方名称失败', e);
+    } finally {
+      rt.localeLoading = false;
+    }
+    return false;
+  }
+
+  function startLocaleRetry() {
+    if (rt.localeNames || rt.localeTimer) return;
+    let tries = 0;
+    if (ensureLocaleNames()) return;
+    rt.localeTimer = setInterval(function () {
+      tries++;
+      if (rt.localeNames || tries > 60) {
+        clearInterval(rt.localeTimer);
+        rt.localeTimer = null;
+        return;
+      }
+      if (ensureLocaleNames()) {
+        clearInterval(rt.localeTimer);
+        rt.localeTimer = null;
+      }
+    }, 1000);
   }
 
   function pruneActionOutputs() {
@@ -1963,17 +2344,25 @@
       });
     }
     if (!list.length) return false;
-    setInventory(list);
+    // 注意：setInventory() 接收的是游戏原始条目（itemHrid / count / enhancementLevel），
+    // 这里已经筛选过一遍，不能把归一化后的 { hrid, qty } 再传回去（否则数量会读成 NaN 被全部丢弃）。
+    setInventory(rawItems);
     return true;
   }
 
   /**
    * 读取实时库存与挂单。
-   * 优先读游戏 state；若游戏未把 state 暴露到全局（只装本插件时常见），
-   * 回退到 WebSocket 快照 rt.inventoryWs / rt.listingsWs。
-   * 注意：回退数据来自 WS 增量消息流，本身是实时的，不是「旧快照」。
+   * 优先用 WebSocket 快照 rt.inventoryWs / rt.listingsWs（init_character_data 全量 +
+   * items_updated / action_completed 增量，拿到新版本物品最可靠）；
+   * 只有 WS 数据尚未到达时，才回退读游戏 state。
    */
   function readLiveItems() {
+    // WS 快照是最新且最完整的物品来源（init_character_data 为全量，
+    // 后续 items_updated / action_completed 持续增量）。优先使用它，
+    // 避免某些页面上存在的旧 state 把新版本物品挡在库存之外。
+    const ws = wsItemsFallback();
+    if (ws && ws.length && rt.inventoryWs && rt.inventoryWs.length) return ws;
+
     const states = [
       pageWin.mwi && pageWin.mwi.game && pageWin.mwi.game.state,
       pageWin.game && pageWin.game.state,
@@ -1996,8 +2385,8 @@
       rt.inventorySource = 'state';
       return best.items;
     }
-    // 回退：WS 快照（库存 + 挂单）
-    return wsItemsFallback();
+    // 只有挂单、没有库存条目的极端情况
+    return ws && ws.length ? ws : null;
   }
 
   // 把 rt.inventoryWs / rt.listingsWs 组装成统一的物品列表
@@ -2018,7 +2407,8 @@
         itemHrid: s.itemHrid,
         count: q,
         enhancementLevel: Number(s.enhancementLevel || 0) || 0,
-        itemLocationHrid: loc
+        itemLocationHrid: loc,
+        characterID: s.characterID != null ? s.characterID : rt.characterID
       });
     }
     for (let i = 0; i < lst.length; i++) {
@@ -2035,7 +2425,8 @@
         count: q,
         enhancementLevel: Number(w.enhancementLevel || 0) || 0,
         itemLocationHrid: MARKET_LOC,
-        listingId: w.id
+        listingId: w.id,
+        characterID: w.characterID != null ? w.characterID : rt.characterID
       });
     }
     if (!out.length) return null;
@@ -2324,6 +2715,14 @@
   }
 
   function onCharacterSwitch() {
+    // 换角色后旧的 WS 库存/挂单不能继续使用，否则新角色会混入旧角色的物品
+    rt.inventoryWs = [];
+    rt.listingsWs = [];
+    rt.inventory = [];
+    rt.invIndex = null;
+    rt.inventoryAt = 0;
+    rt.inventoryStale = false;
+    rt.inventoryStaleAt = 0;
     hideOwnTab();
     rt.priceEdit = null;
     rt.enhEdit = null;
@@ -2414,6 +2813,17 @@
     rt.inventoryAt = Date.now();
     syncAllSwaps();
     scheduleRender();
+    // 搜索框正在输入时会推迟整页重绘，但下拉结果可以直接用最新库存刷新，
+    // 这样刚获得的新物品无需等失焦/重新输入就能立刻出现在结果里。
+    try {
+      const active = document.activeElement;
+      const role = active && active.dataset ? active.dataset.role : '';
+      if (role === 'swap-search' && rt.draft && rt.draft.swap && rt.draft.swap.q) {
+        renderResultsOnly('swap');
+      } else if (role === 'wish-search' && rt.draft && rt.draft.wish && rt.draft.wish.q) {
+        renderResultsOnly('wish');
+      }
+    } catch (e) { /* ignore */ }
   }
 
   /**
@@ -2860,7 +3270,7 @@
 
   function lifeActionDisplay(act) {
     if (!act) return '';
-    const zh = actionZhName({ name: act.actionName || act.name, nameZh: act.nameZh || '' });
+    const zh = actionZhName({ hrid: act.actionHrid, actionHrid: act.actionHrid, name: act.actionName || act.name, nameZh: act.nameZh || '' });
     if (zh) return zh;
     return act.name || act.actionName || act.actionHrid;
   }
@@ -3230,7 +3640,18 @@
       counts[e.loc] = (counts[e.loc] || 0) + 1;
       shown.push(e);
     }
-    if (!shown.length) return '<div class="mwi-dim" style="padding:8px">库存、装备、市场挂单中没有匹配物品</div>';
+    if (!shown.length) {
+      let hint = '';
+      if (q) {
+        const cat = searchCatalog(q, 8);
+        if (cat.length) {
+          hint = '<div class="mwi-dim" style="padding:0 8px 8px">物品目录里有：' +
+            cat.map(function (r) { return esc(r.nameZh || r.name); }).join('、') +
+            '；但当前库存/装备/挂单中没有。确认已拥有后点右上角「刷新」，或重新进入角色。</div>';
+        }
+      }
+      return '<div class="mwi-dim" style="padding:8px">库存、装备、市场挂单中没有匹配物品</div>' + hint;
+    }
     const actionKeys = actionItemKeys();
     return shown.map(function (e) {
       const it = rt.catalog && rt.catalog[e.hrid];
@@ -3810,11 +4231,16 @@
     if (role === 'enh-input' && rt.enhEdit) {
       rt.enhEdit.value = e.target.value;
       commitEnhEdit();
-      return;
+    } else if (role === 'price-input' && rt.priceEdit) {
+      rt.priceEdit.value = e.target.value;
+      commitPriceEdit();
     }
-    if (role !== 'price-input' || !rt.priceEdit) return;
-    rt.priceEdit.value = e.target.value;
-    commitPriceEdit();
+    // 输入期间被推迟的界面刷新，失焦后再执行
+    if (renderDeferred) {
+      setTimeout(function () {
+        if (!isOverlayEditing()) scheduleRender();
+      }, 0);
+    }
   }
 
   let resultsTimer = null;
@@ -4085,12 +4511,14 @@
 
   function placeOwnTab(list, tab) {
     if (!tab) return;
-    const anchor = findTabAnchor(list);
-    if (anchor && anchor.parentElement === list) {
-      if (anchor.nextSibling !== tab) list.insertBefore(tab, anchor.nextSibling);
-    } else if (!list.contains(tab)) {
-      list.appendChild(tab);
-    }
+    // 已经挂到页签栏就不要再挪动：否则会和 MWITools 等插在「配装」后面的插件抢位置，
+    // 触发它们的 MutationObserver 频繁重挂（并且每秒改 DOM 也很浪费）。
+    if (tab.parentElement === list) return;
+    const tabs = list.querySelectorAll('[role="tab"]');
+    let last = null;
+    for (let i = 0; i < tabs.length; i++) if (tabs[i] !== tab) last = tabs[i];
+    if (last && last.parentElement === list) list.insertBefore(tab, last.nextSibling);
+    else list.appendChild(tab);
   }
 
   function mountAll() {
@@ -4153,9 +4581,18 @@
     const list = rt.tablist || findTablist();
     if (list) {
       const current = list.querySelector('[role="tab"][aria-selected="true"]');
-      if (current && current !== rt.tab) rt.panelId = current.getAttribute('aria-controls');
+      if (current && current !== rt.tab) {
+        const ctrl = current.getAttribute('aria-controls');
+        if (ctrl) {
+          const ctrlPanel = document.getElementById(ctrl);
+          // 只把真正的游戏 tabpanel 当作定位参考，避免把别的插件面板当成游戏面板
+          if (ctrlPanel && (ctrlPanel.getAttribute('role') === 'tabpanel' ||
+              /TabPanel|tabPanel/.test(ctrlPanel.className || ''))) rt.panelId = ctrl;
+        }
+      }
       const tabs = list.querySelectorAll('[role="tab"]');
       for (let i = 0; i < tabs.length; i++) {
+        if (tabs[i] === rt.tab || isForeignTab(tabs[i])) continue;
         tabs[i].classList.remove('Mui-selected');
         tabs[i].setAttribute('aria-selected', 'false');
       }
@@ -4260,6 +4697,7 @@
       if (!rt.tab.classList.contains('active')) {
         const tabs = list.querySelectorAll('[role="tab"]');
         for (let i = 0; i < tabs.length; i++) {
+          if (tabs[i] === rt.tab || isForeignTab(tabs[i])) continue;
           tabs[i].classList.remove('Mui-selected');
           tabs[i].setAttribute('aria-selected', 'false');
         }
@@ -4280,9 +4718,9 @@
       .mwi-savings-overlay {
         position: fixed; display: none; z-index: 100; overflow: auto;
         box-sizing: border-box;
-        background: #1e2233;
+        background: var(--color-background-game, #131419);
         color: #e8e8f2;
-        font-family: inherit; font-size: 13px; border: 1px solid #2f3850;
+        font-family: inherit; font-size: 13px; border: 1px solid var(--color-midnight-400, #323450);
       }
       .mwi-tab { cursor: pointer; text-decoration: none; }
       .mwi-tab-fallback {
@@ -4290,8 +4728,8 @@
         align-self: stretch; box-sizing: border-box;
         white-space: nowrap; cursor: pointer; text-decoration: none;
         padding: 8px 12px; min-height: 36px;
-        border: 1px solid #3f4a66; border-radius: 4px 4px 0 0;
-        background: #2a3550; color: #d8dce8;
+        border: 1px solid var(--color-midnight-400, #323450); border-radius: 4px 4px 0 0;
+        background: var(--color-midnight-700, #20212f); color: #d8dce8;
         font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.4;
       }
       .mwi-tab-fallback:hover { filter: brightness(1.08); }
@@ -4301,7 +4739,7 @@
       .mwi-title { font-size: 16px; font-weight: 600; }
       .mwi-actions { position: absolute; right: 0; top: 0; display: flex; gap: 4px; }
       .mwi-left-actions { position: absolute; left: 0; top: 0; display: flex; gap: 4px; }
-      .mwi-subtabs { display: flex; gap: 18px; margin-bottom: 10px; border-bottom: 1px solid #2f3850; }
+      .mwi-subtabs { display: flex; gap: 18px; margin-bottom: 10px; border-bottom: 1px solid var(--color-midnight-400, #323450); }
       .mwi-notice { margin: -2px 0 8px; color: #9fb4e0; font-size: 12px; }
       .mwi-subtab { background: transparent; border: 0; color: #9aa7c7; padding: 6px 2px; cursor: pointer; border-bottom: 2px solid transparent; font: inherit; font-size: 15px; width: auto; min-width: 0; }
       .mwi-subtab:hover { color: #cfe0ff; }
@@ -4312,29 +4750,29 @@
         width: auto !important; min-width: 0 !important; max-width: none !important;
         height: auto !important; min-height: 0 !important;
         margin: 0 !important; padding: 3px 9px !important;
-        border: 1px solid #3d4e70; border-radius: 4px;
-        background: #2b3852; color: #dfe3ee;
+        border: 1px solid var(--color-midnight-400, #323450); border-radius: 4px;
+        background: var(--color-midnight-600, #26273a); color: #dfe3ee;
         font: inherit; font-size: 12px !important; line-height: 1.3 !important;
         white-space: nowrap; cursor: pointer; text-transform: none;
         appearance: none; -webkit-appearance: none;
       }
-      .mwi-savings-overlay .mwi-btn:hover { background: #35466a; }
+      .mwi-savings-overlay .mwi-btn:hover { background: var(--color-midnight-500, #2c2e45); }
       .mwi-savings-overlay .mwi-btn.primary { background: #f5b800; border-color: #ffd45e; color: #1a1a1a; font-weight: 600; box-shadow: 0 0 0 1px rgba(255, 212, 94, .25), 0 0 8px rgba(245, 184, 0, .18); }
       .mwi-savings-overlay .mwi-btn.primary:hover { background: #ffc21a; }
       .mwi-savings-overlay .mwi-btn.danger { background: #4a2a32; border-color: #6d3a45; color: #ffb0b0; }
       .mwi-savings-overlay .mwi-btn:disabled { opacity: .5; cursor: default; }
       .mwi-savings-overlay .mwi-btn.mwi-del { padding: 0 5px !important; }
-      .mwi-add { background: #232a3d; border: 1px solid #2f3850; border-radius: 4px; padding: 8px; margin-bottom: 8px; }
-      .mwi-select { background: #151a28; border: 1px solid #3a4a6b; color: #e8e8f2; border-radius: 3px; padding: 3px 6px; font: inherit; font-size: 12px; }
+      .mwi-add { background: var(--color-midnight-700, #20212f); border: 1px solid var(--color-midnight-400, #323450); border-radius: 4px; padding: 8px; margin-bottom: 8px; }
+      .mwi-select { background: var(--color-midnight-800, #191a24); border: 1px solid var(--color-midnight-300, #393a5b); color: #e8e8f2; border-radius: 3px; padding: 3px 6px; font: inherit; font-size: 12px; }
       .mwi-field { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 6px 0; }
-      .mwi-action-add { background: #232a3d; border: 1px solid #2f3850; border-radius: 4px; padding: 8px; margin-bottom: 8px; }
+      .mwi-action-add { background: var(--color-midnight-700, #20212f); border: 1px solid var(--color-midnight-400, #323450); border-radius: 4px; padding: 8px; margin-bottom: 8px; }
       .mwi-action-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
       .mwi-action-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
       .mwi-action-combo { flex: 1 1 240px; min-width: 180px; }
       .mwi-action-combo .mwi-input { width: 100%; }
       .mwi-action-buttons { display: flex; gap: 6px; margin-left: auto; }
-      .mwi-action-selected { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 6px; background: #1b2336; border-radius: 3px; }
-      .mwi-action-card { border-bottom: 1px solid #2f3850; padding: 5px 0; }
+      .mwi-action-selected { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 6px; background: var(--color-midnight-800, #191a24); border-radius: 3px; }
+      .mwi-action-card { border-bottom: 1px solid var(--color-midnight-400, #323450); padding: 5px 0; }
       .mwi-action-card:last-child { border-bottom: 0; }
       .mwi-action-row { display: flex; align-items: center; gap: 6px; }
       .mwi-action-main { flex: 1; min-width: 0; }
@@ -4343,39 +4781,39 @@
       .mwi-all-tag { cursor: help; }
       .mwi-action-buttons .mwi-btn { white-space: nowrap; }
       .mwi-combo { position: relative; }
-      .mwi-input { background: #151a28; border: 1px solid #3a4a6b; color: #e8e8f2; border-radius: 3px; padding: 3px 6px; font: inherit; font-size: 12px; }
+      .mwi-input { background: var(--color-midnight-800, #191a24); border: 1px solid var(--color-midnight-300, #393a5b); color: #e8e8f2; border-radius: 3px; padding: 3px 6px; font: inherit; font-size: 12px; }
       .mwi-input::placeholder { color: #6a6a80; }
-      .mwi-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; max-height: 260px; overflow: auto; background: #232a3d; border: 1px solid #3a4a6b; border-radius: 0 0 4px 4px; }
+      .mwi-results { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; max-height: 260px; overflow: auto; background: var(--color-midnight-700, #20212f); border: 1px solid var(--color-midnight-300, #393a5b); border-radius: 0 0 4px 4px; }
       .mwi-result { display: flex; align-items: center; gap: 7px; padding: 4px 7px; cursor: pointer; font-size: 12px; }
-      .mwi-result:hover { background: #2e3a52; }
+      .mwi-result:hover { background: var(--color-midnight-500, #2c2e45); }
       .mwi-result.disabled { opacity: .45; cursor: not-allowed; filter: grayscale(1); }
       .mwi-result.disabled:hover { background: transparent; }
       .mwi-tag { display: inline-block; padding: 0 3px; margin-left: 2px; border: 1px solid #5e75a3; border-radius: 2px; font-size: 10px; line-height: 14px; color: #9fb4e0; }
       .mwi-tag.warn { border-color: #7a3030; color: #ffb0b0; }
-      .mwi-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+      .mwi-sv-icon { width: 22px; height: 22px; flex: 0 0 22px; }
       .mwi-icon-link { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px; cursor: pointer; border-radius: 3px; }
-      .mwi-icon-link:hover { background: #2e3a52; filter: brightness(1.25); }
-      .mwi-icon-ph { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; background: #2e3a52; border-radius: 3px; font-size: 11px; }
+      .mwi-icon-link:hover { background: var(--color-midnight-500, #2c2e45); filter: brightness(1.25); }
+      .mwi-icon-ph { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; background: var(--color-midnight-500, #2c2e45); border-radius: 3px; font-size: 11px; }
       .mwi-pending { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; font-size: 12px; }
       .mwi-check { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
       .mwi-price { display: flex; justify-content: center; overflow: hidden; }
-      .mwi-price-btn { display: block; width: 100%; max-width: 58px; height: 18px; margin: 0 auto; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #3d4e70; border-radius: 3px; background: #2b3852; color: #cfe0ff; font-family: inherit; font-size: 11px; cursor: pointer; box-sizing: border-box; }
-      .mwi-price-btn:hover { background: #3d5178; color: #ffe08a; }
+      .mwi-price-btn { display: block; width: 100%; max-width: 58px; height: 18px; margin: 0 auto; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--color-midnight-400, #323450); border-radius: 3px; background: var(--color-midnight-600, #26273a); color: #cfe0ff; font-family: inherit; font-size: 11px; cursor: pointer; box-sizing: border-box; }
+      .mwi-price-btn:hover { background: var(--color-midnight-500, #2c2e45); color: #ffe08a; }
       .mwi-price-input { width: 100%; max-width: 58px; height: 18px; margin: 0 auto; padding: 0 2px; font-size: 11px; -moz-appearance: textfield; appearance: textfield; box-sizing: border-box; }
       .mwi-price-input::-webkit-outer-spin-button,
       .mwi-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-      .mwi-enh-btn { display: block; width: 100%; max-width: 44px; height: 18px; margin: 0 auto; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #3d4e70; border-radius: 3px; background: #2b3852; color: #9fe6b0; font-family: inherit; font-size: 11px; cursor: pointer; box-sizing: border-box; }
-      .mwi-enh-btn:hover { background: #3d5178; color: #ffe08a; }
+      .mwi-enh-btn { display: block; width: 100%; max-width: 44px; height: 18px; margin: 0 auto; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--color-midnight-400, #323450); border-radius: 3px; background: var(--color-midnight-600, #26273a); color: #9fe6b0; font-family: inherit; font-size: 11px; cursor: pointer; box-sizing: border-box; }
+      .mwi-enh-btn:hover { background: var(--color-midnight-500, #2c2e45); color: #ffe08a; }
       .mwi-enh-input { width: 100%; max-width: 44px; height: 18px; margin: 0 auto; padding: 0 2px; font-size: 11px; -moz-appearance: textfield; appearance: textfield; box-sizing: border-box; }
       .mwi-enh-input::-webkit-outer-spin-button,
       .mwi-enh-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
       .mwi-enh-disabled { display: block; text-align: center; color: #5a6480; font-size: 11px; cursor: default; user-select: none; }
       .mwi-table { width: 100%; overflow-x: auto; }
-      .mwi-tr { display: grid; align-items: center; gap: 4px; padding: 4px 0; border-bottom: 1px solid #2a3247; min-width: 0; }
+      .mwi-tr { display: grid; align-items: center; gap: 4px; padding: 4px 0; border-bottom: 1px solid var(--color-midnight-400, #323450); min-width: 0; }
       .mwi-wish-tr { grid-template-columns: 46px 32px minmax(46px, .65fr) 52px minmax(60px, 1.15fr) minmax(60px, 1.15fr) minmax(52px, .85fr) minmax(60px, 1.1fr) 46px; }
       .mwi-swap-tr { grid-template-columns: 32px minmax(46px, .65fr) minmax(60px, 1.15fr) minmax(60px, 1.15fr) minmax(52px, .85fr) minmax(60px, 1.1fr) 46px; }
       .mwi-action-items .mwi-swap-tr { grid-template-columns: 32px 40px minmax(48px, 1fr) minmax(48px, 1fr) 52px minmax(56px, 1fr) 46px; }
-      .mwi-th { color: #8f9ab3; font-size: 11px; padding: 2px 0; border-bottom: 1px solid #2f3850; }
+      .mwi-th { color: #8f9ab3; font-size: 11px; padding: 2px 0; border-bottom: 1px solid var(--color-midnight-400, #323450); }
       .mwi-tr .num { text-align: right; white-space: nowrap; }
       .mwi-tr .mwi-qty { text-align: center; }
       .mwi-tr .mwi-price-head { text-align: center; }
@@ -4385,8 +4823,8 @@
       .mwi-prio { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 2px; color: #8f9ab3; font-size: 11px; }
       .mwi-arrows { display: flex; flex-direction: row; gap: 0; }
       .mwi-savings-overlay .mwi-arrows .mwi-btn { width: 16px !important; min-width: 16px !important; padding: 0 !important; font-size: 10px !important; line-height: 13px !important; }
-      .mwi-row { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid #2a3247; }
-      .mwi-row > .mwi-icon { flex: 0 0 22px; }
+      .mwi-row { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--color-midnight-400, #323450); }
+      .mwi-row > .mwi-sv-icon { flex: 0 0 22px; }
       .mwi-row > .mwi-btn { flex: 0 0 auto; }
       .mwi-row .mwi-grow { flex: 1 1 auto; min-width: 0; }
       .mwi-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 1px; font-size: 13px; }
@@ -4398,16 +4836,16 @@
       .mwi-dim { color: #8f9ab3; font-size: 11px; line-height: 1.45; }
       .mwi-warn { color: #f0a0a0; margin: 6px 0 10px; line-height: 1.6; }
       .mwi-ok { color: #8fd08f; }
-      .mwi-progress { height: 7px; background: #2a3247; border-radius: 4px; overflow: hidden; margin: 4px 0; }
+      .mwi-progress { height: 7px; background: var(--color-midnight-400, #323450); border-radius: 4px; overflow: hidden; margin: 4px 0; }
       .mwi-progress > i { display: block; height: 100%; background: linear-gradient(90deg, #c9973f, #ffd27a); }
       .mwi-cards { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-      .mwi-card { background: #232a3d; border: 1px solid #2f3850; border-radius: 6px; padding: 7px 10px; min-width: 96px; }
+      .mwi-card { background: var(--color-midnight-700, #20212f); border: 1px solid var(--color-midnight-400, #323450); border-radius: 6px; padding: 7px 10px; min-width: 96px; }
       .mwi-card .k { color: #8f9ab3; font-size: 12px; }
       .mwi-card .v { font-size: 16px; font-weight: 600; margin-top: 2px; }
       .mwi-basis { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
       .mwi-daily { margin-top: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
       .mwi-modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 10000; }
-      .mwi-modal { background: #232a3d; border: 1px solid #3a4a6b; border-radius: 8px; padding: 16px 18px; max-width: 380px; }
+      .mwi-modal { background: var(--color-midnight-700, #20212f); border: 1px solid var(--color-midnight-300, #393a5b); border-radius: 8px; padding: 16px 18px; max-width: 380px; }
       .mwi-fab { position: fixed; right: 20px; bottom: 20px; z-index: 100; background: #5a4a1f; color: #ffe2a0; border: 1px solid #8a6a2a; border-radius: 20px; padding: 8px 14px; cursor: pointer; font: inherit; }
       @media (max-width: 700px) {
         .mwi-savings-overlay { font-size: 12px; }
@@ -4445,6 +4883,25 @@
     return false;
   }
 
+  // 别的插件（例如 MWITools 的「盈亏」页签）也挂在这一排页签里，我们不要动它们的状态
+  function isForeignTab(el) {
+    if (!el || el === rt.tab) return false;
+    if (el.classList && el.classList.contains('mwi-tab')) return false;
+    if (el.hasAttribute && el.hasAttribute('data-mwitools-character-tab')) return true;
+    const id = el.id || '';
+    if (/^mwitools-/i.test(id)) return true;
+    const ctrl = el.getAttribute && el.getAttribute('aria-controls');
+    if (ctrl) {
+      if (ctrl.indexOf('mwitools-') !== -1) return true;
+      try {
+        const panel = document.getElementById(ctrl);
+        if (panel && !(panel.getAttribute('role') === 'tabpanel' ||
+            /TabPanel|tabPanel/.test(panel.className || ''))) return true;
+      } catch (e) { /* ignore */ }
+    }
+    return false;
+  }
+
   function onGlobalClick(e) {
     if (!rt.tab && !rt.overlay) return;
     const target = e.target;
@@ -4453,7 +4910,6 @@
     const own = target.closest('.mwi-tab');
     if (own && own === rt.tab) {
       e.preventDefault();
-      e.stopImmediatePropagation();
       showOwnTab();
       return;
     }
@@ -4466,13 +4922,16 @@
       if (isMainNavTab(tabLike)) {
         // 真正的页面切换：收起面板，并让游戏页签恢复选中态
         hideOwnTab();
-        setTimeout(function () {
-          if (!tabLike.isConnected) return;
-          if (!tabLike.classList.contains('Mui-selected') && !tabLike.classList.contains('selected')) {
-            tabLike.classList.add('Mui-selected');
-            tabLike.setAttribute('aria-selected', 'true');
-          }
-        }, 0);
+        // 别的插件的页签状态由它们自己管理，不能替它们强制加选中态
+        if (!isForeignTab(tabLike)) {
+          setTimeout(function () {
+            if (!tabLike.isConnected) return;
+            if (!tabLike.classList.contains('Mui-selected') && !tabLike.classList.contains('selected')) {
+              tabLike.classList.add('Mui-selected');
+              tabLike.setAttribute('aria-selected', 'true');
+            }
+          }, 0);
+        }
       } else {
         // 游戏内部子页签（动作 sheet 等）：什么都不做，让游戏自己处理点击，
         // 同时保持攒钱面板打开。注意不能 stopPropagation，
@@ -4488,34 +4947,66 @@
     }
   }
 
+  // WS 消息进入队列异步解析：新版 init_client_data 体积很大（且其它插件也会读 data），
+  // 同步 parse 会阻塞游戏；同时去掉过小的 8MB 上限，避免新版本数据被整包丢弃。
+  const wsPending = [];
+  let wsDrainTimer = null;
+  function enqueueWsRaw(raw) {
+    wsPending.push(raw);
+    if (wsDrainTimer) return;
+    wsDrainTimer = setTimeout(drainWsQueue, 0);
+  }
+  function drainWsQueue() {
+    wsDrainTimer = null;
+    const raw = wsPending.shift();
+    if (!raw) return;
+    try { onWs(JSON.parse(raw)); } catch (e) { /* ignore */ }
+    if (wsPending.length) wsDrainTimer = setTimeout(drainWsQueue, 0);
+  }
+
   function hookWS() {
-    const desc = Object.getOwnPropertyDescriptor(pageWin.MessageEvent.prototype, 'data');
-    if (!desc || !desc.get) {
+    const proto = pageWin.MessageEvent && pageWin.MessageEvent.prototype;
+    if (!proto) return;
+    const desc = Object.getOwnPropertyDescriptor(proto, 'data');
+    if (!desc || !desc.get || desc.configurable === false) {
       console.warn('[攒钱] 无法拦截 WebSocket 消息');
       return;
     }
     const orig = desc.get;
-    Object.defineProperty(pageWin.MessageEvent.prototype, 'data', {
+    const delivered = new WeakSet();
+    const next = {
       configurable: true,
       enumerable: desc.enumerable,
       get: function () {
         const raw = orig.call(this);
         try {
+          // 和其他插件（MWITools 等）同时钩住 getter 时，同一个事件只处理一次
+          if (delivered.has(this)) return raw;
+          delivered.add(this);
           const ws = this.currentTarget || this.target;
-          if (ws && typeof ws.url === 'string' && /\/ws(\?|$)/.test(ws.url) && typeof raw === 'string' && raw.length < 8e6) {
+          if (ws && typeof ws.url === 'string' && /\/ws(\?|$)/.test(ws.url) && typeof raw === 'string' && raw.length < 64e6) {
             if (raw.indexOf('init_client_data') !== -1 ||
                 raw.indexOf('init_character_data') !== -1 ||
                 raw.indexOf('characterItems') !== -1 ||
-                raw.indexOf('myMarketListingMap') !== -1 ||
+                raw.indexOf('CharacterItems') !== -1 ||
+                raw.indexOf('items_updated') !== -1 ||
+                raw.indexOf('MarketListing') !== -1 ||
                 raw.indexOf('market_listings_updated') !== -1 ||
-                raw.indexOf('market_item_order_books_updated') !== -1) {
-              onWs(JSON.parse(raw));
+                raw.indexOf('market_item_order_books_updated') !== -1 ||
+                raw.indexOf('marketItemOrderBooks') !== -1) {
+              enqueueWsRaw(raw);
             }
           }
         } catch (e) { /* 绝不影响游戏 */ }
         return raw;
       }
-    });
+    };
+    if (desc.set) next.set = desc.set;
+    try {
+      Object.defineProperty(proto, 'data', next);
+    } catch (e) {
+      console.warn('[攒钱] 无法拦截 WebSocket 消息', e);
+    }
   }
 
   /* ---------------------------- WS 数据合并 ---------------------------- */
@@ -4643,6 +5134,7 @@
     if (obj.itemDetailMap) {
       rt.catalog = buildCatalog(obj.itemDetailMap);
       rt.catalogSource = 'ws';
+      if (obj.actionDetailMap) rt.clientData = obj;
       // WS 的 init_client_data 也带 actionDetailMap 等，可据此重建动作数据
       if (obj.actionDetailMap) {
         try { buildActionData(obj); } catch (e) { /* ignore */ }
@@ -4655,9 +5147,33 @@
     // 实测字段：{ id, characterID, itemLocationHrid, itemHrid, enhancementLevel, count, offlineCount, hash }
     const snapshot = Array.isArray(obj.characterItems) ? obj.characterItems
       : (Array.isArray(obj.endCharacterItems) ? obj.endCharacterItems : null);
+    let characterId = null;
+    if (obj.character) {
+      if (obj.character.id != null) characterId = obj.character.id;
+      else if (obj.character.characterID != null) characterId = obj.character.characterID;
+    }
+    if (characterId == null && obj.characterID != null) characterId = obj.characterID;
+    if (characterId == null && snapshot && snapshot[0] && snapshot[0].characterID != null) {
+      characterId = snapshot[0].characterID;
+    }
+    if (obj.type === 'init_character_data' && characterId != null) {
+      if (rt.characterID != null && String(rt.characterID) !== String(characterId)) onCharacterSwitch();
+      rt.characterID = characterId;
+      // init_character_data 是全量快照：先清空，避免断线重连后残留已消耗/已卖出的旧物品
+      if (snapshot) rt.inventoryWs = [];
+      // 官方客户端把缺省的 myMarketListings 当作空列表，这里同样清空
+      rt.listingsWs = [];
+    }
     if (snapshot && snapshot.length) {
-      mergeItemList(snapshot);
-      if (!rt.inventory.length) applyInventorySnapshot(rt.inventoryWs);
+      try { mergeItemList(snapshot); } catch (e) { /* ignore */ }
+      // init_character_data 直接落一份库存，不等 180ms 防抖刷新，
+      // 这样刚打开游戏或重连后马上搜索新物品也能命中。
+      if (obj.type === 'init_character_data' || !rt.inventory.length) {
+        try { applyInventorySnapshot(rt.inventoryWs); } catch (e) { /* ignore */ }
+      }
+    } else if (obj.type === 'init_character_data' && Array.isArray(obj.characterItems)) {
+      // 全量快照明确为空（所有物品都已用完/卖出）
+      try { setInventory([]); } catch (e) { /* ignore */ }
     }
     // 市场挂单。实测字段：{ id, status:'/market_listing_status/active', isSell,
     // orderQuantity, filledQuantity, price }
@@ -4665,10 +5181,7 @@
     const listingSnap = Array.isArray(obj.myMarketListings) ? obj.myMarketListings
       : (Array.isArray(obj.endMarketListings) ? obj.endMarketListings : null);
     if (listingSnap && listingSnap.length) {
-      mergeListingList(listingSnap);
-    }
-    if (obj.type === 'init_character_data' && rt.characterID != null) {
-      onCharacterSwitch();
+      try { mergeListingList(listingSnap); } catch (e) { /* ignore */ }
     }
     if (obj.type === 'init_character_data' ||
         obj.type === 'market_listings_updated' ||
@@ -4689,6 +5202,7 @@
   function boot() {
     injectStyle();
     saveState();
+    startLocaleRetry();
     setTimeout(initCatalog, 50);
     setTimeout(function () {
       if (!rt.names && needsNames()) loadNames(false);
@@ -4700,6 +5214,13 @@
       refreshInventory(true);
     }, 8000);
     ensureMarket(false);
+    setInterval(checkClientDataChanged, 2000);
+    // 兜底轮询：即便漏掉某条 WS 消息或刷新被防抖吞掉，也能从已有实时快照恢复库存。
+    setInterval(function () {
+      if (!rt.inventoryWs || !rt.inventoryWs.length) return;
+      if (isOverlayEditing()) return;
+      refreshInventory(true);
+    }, 10000);
     ensureUI();
     setInterval(ensureUI, 1000);
     setInterval(function () {
@@ -4751,6 +5272,12 @@
       inventoryStaleAt: rt.inventoryStaleAt || 0,
       gold: rt.gold || 0,
       goldSource: rt.goldSource || '',
+      catalogSource: rt.catalogSource || '',
+      catalogSize: rt.catalog ? Object.keys(rt.catalog).length : 0,
+      hasClientData: !!rt.clientData,
+      clientRawLength: String(rt.clientRaw || '').length,
+      hasLocaleNames: !!rt.localeNames,
+      localeIsZh: !!rt.localeIsZh,
       states: []
     };
     for (let i = 0; i < states.length; i++) {
@@ -4797,6 +5324,21 @@
       marketQty: inv.filter(function (x) { return (x.loc || '').indexOf('/item_locations/market') === 0; })
         .reduce(function (n, x) { return n + x.qty; }, 0)
     };
+    result.newItems = ['/items/basic_talisman_core', '/items/advanced_talisman_core', '/items/expert_talisman_core']
+      .map(function (hrid) {
+        const wsRows = (rt.inventoryWs || []).filter(function (x) { return x && x.itemHrid === hrid; });
+        const invRows = inv.filter(function (x) { return x && x.hrid === hrid; });
+        const sum = function (arr, field) { return arr.reduce(function (n, x) { return n + (Number(x[field]) || 0); }, 0); };
+        return {
+          hrid: hrid,
+          name: zhName(hrid) || hrid,
+          inCatalog: !!(rt.catalog && rt.catalog[hrid]),
+          inWs: wsRows.length > 0,
+          wsQty: sum(wsRows, 'count'),
+          inInventory: invRows.length > 0,
+          invQty: sum(invRows, 'qty')
+        };
+      });
     console.log('[攒钱] 诊断', result);
     return result;
   }
